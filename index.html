@@ -228,6 +228,15 @@
             color: #94a3b8;
         }
 
+        .btn-order {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            background: linear-gradient(45deg, #25d366, #128c7e); color: white; padding: 12px 18px;
+            border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 15px;
+            border: none; cursor: pointer; width: 100%; transition: opacity 0.3s;
+        }
+
+        .btn-order:hover { opacity: 0.9; }
+
         .hero {
             background: linear-gradient(rgba(8, 12, 20, 0.75), rgba(8, 12, 20, 0.98)), 
                         url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1350&q=80') center/cover;
@@ -433,13 +442,14 @@
         }
 
         .product-specs li { margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-        .product-specs i { color: var(--accent-color); }
+        .product-specs i { color: var(--accent-color); flex-shrink: 0; }
 
         .product-price {
             font-size: 22px;
             font-weight: bold;
             color: #00ff88;
             margin-bottom: 15px;
+            margin-top: auto;
         }
 
         .order-form {
@@ -809,6 +819,32 @@
         <div class="container">
             <h2 class="section-title" data-key="products_title">کۆمەڵا خێمە و کەرەستان</h2>
             <div class="grid">
+
+                <!-- NEW: مصباح التخييم KXK-828 -->
+                <div class="product-card">
+                    <div class="slider-container" id="slider-lamp">
+                        <img src="Lid.PNG" class="slider-item active" alt="مصباح التخييم KXK-828">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge" data-key="pl_badge">💡 فرەکار | گڵۆپ + نەشرە 10M RGB</span>
+                        <h3 data-key="pl_title">گڵۆپێ تەخییمێ KXK-828 یێ فرەکار</h3>
+                        <ul class="product-specs">
+                            <li><i class="fa-solid fa-lightbulb"></i> <span data-key="pl_s1">XTE LED + SMD | ڕۆناهیا بهێز و ئارام بۆ چاڤان</span></li>
+                            <li><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-key="pl_s2">نەشرا ڕەنگاورەنگ RGB ب درێژاهیا 10 مەتران</span></li>
+                            <li><i class="fa-solid fa-magnet"></i> <span data-key="pl_s3">بنگەهێ موگناتیسی + جهێ هەلاویستنێ</span></li>
+                            <li><i class="fa-solid fa-bolt"></i> <span data-key="pl_s4">شەحنکرنا بلەز Type-C و پاترییا بهێز (دژە باران)</span></li>
+                        </ul>
+                        <div class="product-price">20,000 <span data-key="currency">د.ع</span></div>
+
+                        <div class="order-form">
+                            <div class="form-group">
+                                <label data-key="lbl_qty">ژمارا داواکری:</label>
+                                <select id="cust-qty-lamp"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+                            </div>
+                            <button onclick="addToCart('مصباح التخييم KXK-828 متعدد الوظائف', 20000, null, 'cust-qty-lamp', 'Lid.PNG')" class="btn-add-cart"><i class="fa-solid fa-cart-plus"></i> <span data-key="btn_add">زێدەکرن بۆ سەبەتێ</span></button>
+                        </div>
+                    </div>
+                </div>
                 
                 <!-- 1. سرير نفخ -->
                 <div class="product-card">
@@ -1309,6 +1345,8 @@
                 t3_title: "گەرەنتیا گۆڕینێ", t3_desc: "دروستکرنا ئاریشەیێ دێ ڕاستەوخۆ هێتە گۆڕین",
                 t4_title: "گەهاندنا خێرا", t4_desc: "گەهاندن بۆ هەمی پارێزگەهێن عیراقێ",
                 social_title: "مە ل تۆڕێن کۆمەڵایەتی بپەیڕەوە", products_title: "کۆمەڵا خێمە و کەرەستان",
+                pl_badge: "💡 فرەکار | گڵۆپ + نەشرە 10M RGB", pl_title: "گڵۆپێ تەخییمێ KXK-828 یێ فرەکار",
+                pl_s1: "XTE LED + SMD | ڕۆناهیا بهێز و ئارام بۆ چاڤان", pl_s2: "نەشرا ڕەنگاورەنگ RGB ب درێژاهیا 10 مەتران", pl_s3: "بنگەهێ موگناتیسی + جهێ هەلاویستنێ", pl_s4: "شەحنکرنا بلەز Type-C و پاترییا بهێز (دژە باران)",
                 pb_badge: "✨ مريح وعملي | للتخييم والرحلات", pb_title: "سرير نفخ للتخييم والرحلات",
                 pb_s1: "القياس: 60 × 190 سم", pb_s2: "الوزن: تقريباً 1 كغم فقط (خفيف وسهل الحمل)", pb_s3: "تصميم بخلايا هوائية متعددة لعزل الجسم عن الأرض", pb_s4: "الألوان: أسود + أزرق + أخضر",
                 p1_badge: "🔥 زۆرترین فرۆشراو | کوالیتی بەرز", p1_title: "خێما خێزانی (٢ ژور)",
@@ -1346,6 +1384,8 @@
                 t3_title: "ضمان الاستبدال", t3_desc: "استبدال مباشر في حال وجود أي عيب",
                 t4_title: "توصيل سريع", t4_desc: "شحن لكافة محافظات العراق",
                 social_title: "تابعنا على وسائل التواصل الاجتماعي", products_title: "تشكيلة الخيم والمعدات",
+                pl_badge: "💡 متعدد الوظائف | مصباح + نشرة 10M RGB", pl_title: "مصباح التخييم KXK-828 متعدد الوظائف",
+                pl_s1: "XTE LED + SMD | إضاءة قوية ومريحة للعين", pl_s2: "نشرة إضاءة ملونة RGB بطول 10 متر", pl_s3: "قاعدة مغناطيسية للتثبيت + يمكن تعليقه", pl_s4: "شحن سريع Type-C وبطارية قوية (مقاوم للمطر)",
                 pb_badge: "✨ مريح وعملي | للتخييم والرحلات", pb_title: "سرير نفخ للتخييم والرحلات",
                 pb_s1: "القياس: 60 × 190 سم", pb_s2: "الوزن: تقريباً 1 كغم فقط (خفيف وسهل الحمل)", pb_s3: "تصميم بخلايا هوائية متعددة لعزل الجسم عن الأرض", pb_s4: "الألوان: أسود + أزرق + أخضر",
                 p1_badge: "🔥 الأكثر مبيعاً | جودة عالية", p1_title: "خيمة عائلية (2 غرفة)",
@@ -1355,7 +1395,7 @@
                 p3_badge: "⚡ خيمة أوتوماتيكية | 4-6 أشخاص", p3_title: "خيمة أوتوماتيكية (قياس 2x2m)", 
                 p3_s1: "السعة: 4 إلى 6 أشخاص", p3_s2: "القياس: 2m X 2m", p3_s3: "القماش: أكسفورد ضد الرياح والمطر",
                 p4_badge: "🪵🔥 متينة ومقاومة للماء", p4_title: "حقيبة حمل الحطب والمعدات", 
-                p4_s1: "القياس: 99 × 48 cm | السعة: 35 لتر", p4_s2: "القماش: متين ومقاوم للماء والكرطوبة",
+                p4_s1: "القياس: 99 × 48 cm | السعة: 35 لتر", p4_s2: "القماش: متين ومقاوم للماء والرطوبة",
                 rev_title: "آراء عملائنا الكرام",
                 rev_name1: "أرام حسن (دهوك)", rev_txt1: "\"صراحة الخيمة العائلية ممتازة جداً وجودتها عالية، والتوصيل وصل بسرعة. شكراً متجر KD SHOP!\"",
                 rev_name2: "شيلان علي (أربيل)", rev_txt2: "\"كان لدي حق معاينة المنتج قبل الدفع، تعاملهم راقي وصادقين جداً. بالتوفيق لكم.\"",
@@ -1372,7 +1412,7 @@
                 q1_txt: "ما هي المحافظات المشمولة بالتوصيل وما هي التكلفة؟", a1_txt: "التوصيل متاح لكافة محافظات العراق وإقليم كردستان بتكلفة ثابتة قدرها 5,000 دينار فقط.",
                 q2_txt: "كم يستغرق التوصيل للوصول إلى عنواني؟", a2_txt: "يصلك الطلب خلال 1 إلى 2 يوم عمل فقط حتى باب منزلك.",
                 q3_txt: "هل يمكنني معاينة المنتج قبل الدفع؟", a3_txt: "نعم بالتأكيد! يحق لك فحص المنتج مع مندوب التوصيل قبل دفع المبلغ.",
-                q4_txt: "ماذا أوفعل إذا كان هناك عيب أو مشكلة في المنتج؟", a4_txt: "منتجاتنا مشمولة بالضمان الكامل، في حال وجود أي مشكلة تواصل معنا عبر الواتساب وسنقوم باستبدال المنتج مباشرة.",
+                q4_txt: "ماذا أفعل إذا كان هناك عيب أو مشكلة في المنتج؟", a4_txt: "منتجاتنا مشمولة بالضمان الكامل، في حال وجود أي مشكلة تواصل معنا عبر الواتساب وسنقوم باستبدال المنتج مباشرة.",
                 about_desc: "نحن متخصصون في استيراد أحدث وأفضل مستلزمات التخييم والرحلات مباشرة من الصين إلى العراق. نوفر الخيم ومعدات الرحلات للمتاجر والأفراد بأسعار تنافسية وجودة مضمونة."
             },
             en: {
@@ -1383,6 +1423,8 @@
                 t3_title: "Replacement Guarantee", t3_desc: "Instant exchange in case of defects",
                 t4_title: "Fast Shipping", t4_desc: "Fast delivery across all of Iraq",
                 social_title: "Follow Us On Social Media", products_title: "Tents & Gear Collection",
+                pl_badge: "💡 Multi-Function | Lamp + 10M RGB String", pl_title: "KXK-828 Multi-Function Camping Lamp",
+                pl_s1: "XTE LED + SMD | Bright & Eye-Friendly Lighting", pl_s2: "10-Meter Colorful RGB Ambient Light String", pl_s3: "Magnetic Base + Hanging Hook Design", pl_s4: "Fast Type-C Charging & Long Battery (Rainproof)",
                 pb_badge: "✨ Comfortable & Practical | Camping & Trips", pb_title: "Inflatable Camping Bed",
                 pb_s1: "Size: 60 × 190 cm", pb_s2: "Weight: Approx 1 kg (Light and portable)", pb_s3: "Multi-air cell design for better body insulation", pb_s4: "Colors: Black + Blue + Green",
                 p1_badge: "🔥 Best Seller | High Quality", p1_title: "Family Tent (2 Rooms)",
